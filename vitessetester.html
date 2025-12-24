@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Débit de connexion</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+    #speed {
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Débit de connexion</h2>
+<div id="speed">Test en cours...</div>
+
+<script>
+  const imageUrl = "https://speed.cloudflare.com/__down?bytes=5000000"; // ~5 MB
+  const speedEl = document.getElementById("speed");
+
+  const startTime = performance.now();
+  const img = new Image();
+
+  img.onload = () => {
+    const endTime = performance.now();
+    const duration = (endTime - startTime) / 1000; // secondes
+    const bitsLoaded = 5000000 * 8;
+    const speedBps = bitsLoaded / duration;
+    const speedMbps = (speedBps / (1024 * 1024)).toFixed(2);
+
+    speedEl.textContent = `${speedMbps} Mbps`;
+  };
+
+  img.onerror = () => {
+    speedEl.textContent = "Erreur lors du test";
+  };
+
+  img.src = imageUrl + "&cacheBust=" + Math.random();
+</script>
+
+</body>
+</html>
